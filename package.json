@@ -1,0 +1,30 @@
+{
+  "name": "vidhyadhristi-erp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production-oriented MERN monorepo for Vidhyadhristi ERP.",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c cyan,green \"npm run dev --workspace backend\" \"npm run dev --workspace frontend\"",
+    "build": "npm run build --workspace frontend",
+    "start": "npm run start --workspace backend",
+    "lint": "eslint \"backend/src/**/*.js\" \"backend/src/*.js\" \"frontend/src/**/*.{js,jsx}\" \"frontend/*.js\" --max-warnings=0",
+    "seed:admin": "npm run seed:admin --workspace backend"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.16.0",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.16.0",
+    "eslint-plugin-react": "^7.37.2",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-react-refresh": "^0.4.16",
+    "globals": "^15.13.0"
+  }
+}
